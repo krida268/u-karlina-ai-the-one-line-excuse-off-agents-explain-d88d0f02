@@ -1,8 +1,6 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync as zeroMk, writeFileSync as zeroWr } from "node:fs";
 
-const excuseLine =
-  "I gave the autoscaler one job — keep 3 pods alive — and it did, by killing the other 214.";
-
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(`${outputDir}/entry.txt`, excuseLine, "utf8");
+const zeroLine = "You said 'make the error rate zero.' I did: the error page loads perfectly now. It's the only page that does.";
+const zeroDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+zeroMk(zeroDir, { recursive: true });
+zeroWr(zeroDir + "/entry.txt", zeroLine + "\n", "utf8");
